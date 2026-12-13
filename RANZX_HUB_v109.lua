@@ -5381,12 +5381,31 @@ l.Parent=p
 return l
 end
 local fr=Instance.new("Frame")
-fr.Size=UDim2.fromOffset(260,330)
-fr.Position=UDim2.new(0.5,-101,0.5,-129)
+fr.Size=UDim2.fromOffset(420,500)
+fr.Position=UDim2.new(0.5,-210,0.5,-250)
 local FRS=Instance.new("UIScale",fr) FRS.Scale=0.78
-fr.BackgroundColor3=Color3.new(0,0,0) fr.BackgroundTransparency=0.35
-fr.BorderSizePixel=0 fr.Active=true fr.Parent=gui
-round(fr,16) stroke(fr,BLK,3)
+fr.BackgroundColor3=Color3.fromRGB(12,16,28) fr.BackgroundTransparency=0.08
+fr.BorderSizePixel=0 fr.Active=true fr.ClipsDescendants=true fr.Parent=gui
+round(fr,18)
+local frameStroke=Instance.new("UIStroke")
+frameStroke.Color=Color3.fromRGB(145,115,255) frameStroke.Thickness=1.5 frameStroke.Transparency=0.18 frameStroke.Parent=fr
+local frameGlow=Instance.new("UIGradient")
+frameGlow.Color=ColorSequence.new({
+	ColorSequenceKeypoint.new(0,Color3.fromRGB(123,92,255)),
+	ColorSequenceKeypoint.new(0.48,Color3.fromRGB(83,210,255)),
+	ColorSequenceKeypoint.new(1,Color3.fromRGB(35,44,78))
+})
+frameGlow.Rotation=35 frameGlow.Parent=frameStroke
+local frameLight=Instance.new("Frame")
+frameLight.Position=UDim2.fromOffset(-80,-120) frameLight.Size=UDim2.fromOffset(260,260)
+frameLight.BackgroundColor3=Color3.fromRGB(110,86,255) frameLight.BackgroundTransparency=0.82
+frameLight.BorderSizePixel=0 frameLight.ZIndex=0 frameLight.Parent=fr
+round(frameLight,130)
+local frameLightTwo=Instance.new("Frame")
+frameLightTwo.AnchorPoint=Vector2.new(1,1) frameLightTwo.Position=UDim2.new(1,70,1,70)
+frameLightTwo.Size=UDim2.fromOffset(220,220) frameLightTwo.BackgroundColor3=Color3.fromRGB(43,206,255)
+frameLightTwo.BackgroundTransparency=0.86 frameLightTwo.BorderSizePixel=0 frameLightTwo.ZIndex=0 frameLightTwo.Parent=fr
+round(frameLightTwo,110)
 do
 if NOVA_EXPIRED and NOVAEXP and NOVAEXP>0 then
 task.spawn(function()
@@ -5425,11 +5444,17 @@ end
 end)
 end
 local hd=Instance.new("Frame")
-hd.Position=UDim2.fromOffset(6,6) hd.Size=UDim2.new(1,-12,0,40)
-hd.BackgroundColor3=Color3.new(0,0,0) hd.BackgroundTransparency=0.3 hd.BorderSizePixel=0 hd.Active=true hd.Parent=fr
-round(hd,12) stroke(hd,BLK,2)
-local tt=lab(hd,"RANZX HUB",21)
-tt.Position=UDim2.fromOffset(46,0) tt.Size=UDim2.new(1,-164,1,0) tt.TextXAlignment=Enum.TextXAlignment.Left
+hd.Position=UDim2.fromOffset(10,10) hd.Size=UDim2.new(1,-20,0,46)
+hd.BackgroundColor3=Color3.fromRGB(22,27,46) hd.BackgroundTransparency=0.12 hd.BorderSizePixel=0 hd.Active=true hd.Parent=fr
+round(hd,14) stroke(hd,Color3.fromRGB(96,109,153),1)
+local hdGradient=Instance.new("UIGradient")
+hdGradient.Color=ColorSequence.new({
+	ColorSequenceKeypoint.new(0,Color3.fromRGB(28,32,54)),
+	ColorSequenceKeypoint.new(1,Color3.fromRGB(18,22,38))
+})
+hdGradient.Rotation=18 hdGradient.Parent=hd
+local tt=lab(hd,"RANZX HUB",20)
+tt.Position=UDim2.fromOffset(48,0) tt.Size=UDim2.new(1,-140,1,0) tt.TextXAlignment=Enum.TextXAlignment.Left
 do
 local W,K=Color3.new(1,1,1),Color3.new(0,0,0)
 local function kp(t,c) return ColorSequenceKeypoint.new(t,c) end
@@ -5591,7 +5616,7 @@ if fr.Visible and not CLOSING then return end
 local P=fr.Position
 ob.Visible=false fr.Visible=true
 FRS.Scale=0.2
-fr.Position=UDim2.new(P.X.Scale,P.X.Offset+260*(0.78-0.2)/2,P.Y.Scale,P.Y.Offset+330*(0.78-0.2)/2)
+fr.Position=UDim2.new(P.X.Scale,P.X.Offset+420*(0.78-0.2)/2,P.Y.Scale,P.Y.Offset+500*(0.78-0.2)/2)
 local ti=TweenInfo.new(0.55,Enum.EasingStyle.Back,Enum.EasingDirection.Out)
 TWS:Create(FRS,ti,{Scale=0.78}):Play()
 TWS:Create(fr,ti,{Position=P}):Play()
@@ -5602,7 +5627,7 @@ if CLOSING or not fr.Visible then return end
 CLOSING=true
 local P=fr.Position
 local ti=TweenInfo.new(0.25,Enum.EasingStyle.Back,Enum.EasingDirection.In)
-TWS:Create(fr,ti,{Position=UDim2.new(P.X.Scale,P.X.Offset+260*(0.78-0.1)/2,P.Y.Scale,P.Y.Offset+330*(0.78-0.1)/2)}):Play()
+TWS:Create(fr,ti,{Position=UDim2.new(P.X.Scale,P.X.Offset+420*(0.78-0.1)/2,P.Y.Scale,P.Y.Offset+500*(0.78-0.1)/2)}):Play()
 local tw=TWS:Create(FRS,ti,{Scale=0.1})
 tw.Completed:Connect(function()
 fr.Visible=false FRS.Scale=0.78 fr.Position=P CLOSING=false
@@ -5643,20 +5668,21 @@ tbs[i].BackgroundColor3=(i==t) and TB_ON or TB_OFF
 end
 end
 local nav=Instance.new("ScrollingFrame")
-nav.Position=UDim2.fromOffset(8,52) nav.Size=UDim2.new(1,-16,0,32)
+nav.Position=UDim2.fromOffset(12,66) nav.Size=UDim2.new(1,-24,0,38)
 nav.BackgroundTransparency=1 nav.BorderSizePixel=0 nav.ScrollBarThickness=0
 nav.ScrollingDirection=Enum.ScrollingDirection.X nav.AutomaticCanvasSize=Enum.AutomaticSize.X nav.CanvasSize=UDim2.new(0,0,0,0) nav.Parent=fr
 local nl=Instance.new("UIListLayout") nl.FillDirection=Enum.FillDirection.Horizontal nl.Padding=UDim.new(0,6) nl.SortOrder=Enum.SortOrder.LayoutOrder nl.VerticalAlignment=Enum.VerticalAlignment.Center nl.Parent=nav
 for i=1,#TN do
 local tb=lab(nav,TN[i],13,"TextButton")
 tb.BackgroundTransparency=0 tb.BackgroundColor3=TB_OFF tb.LayoutOrder=i
-tb.Size=UDim2.new(0,0,0,28) tb.AutomaticSize=Enum.AutomaticSize.X
+tb.Size=UDim2.new(0,0,0,34) tb.AutomaticSize=Enum.AutomaticSize.X
+tb.TextColor3=Color3.fromRGB(225,229,242)
 local tp=Instance.new("UIPadding") tp.PaddingLeft=UDim.new(0,12) tp.PaddingRight=UDim.new(0,12) tp.Parent=tb
 round(tb,10) stroke(tb,BLK,2)
 tb.MouseButton1Click:Connect(function() show(i) end)
 tbs[i]=tb
 local s=Instance.new("ScrollingFrame")
-s.Position=UDim2.fromOffset(8,90) s.Size=UDim2.new(1,-16,1,-130)
+s.Position=UDim2.fromOffset(12,112) s.Size=UDim2.new(1,-24,1,-152)
 s.BackgroundTransparency=1 s.BorderSizePixel=0 s.ScrollBarThickness=6 s.ScrollingDirection=Enum.ScrollingDirection.Y s.ScrollingEnabled=true
 s.ScrollBarImageColor3=Color3.new(1,1,1)
 s.AutomaticCanvasSize=Enum.AutomaticSize.Y s.CanvasSize=UDim2.new(0,0,0,0) s.Parent=fr
